@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Three candidates for Epic 9</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f9f4e8;
+      --ink: #22291f;
+      --muted: #51584d;
+      --rule: #c6bfae;
+      --accent: #92401d;
+      --green: #e9eddf;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.6 system-ui, sans-serif;
+    }
+    main { width: min(100% - 3rem, 69rem); margin: 0 auto; padding: 3rem 0 4rem; }
+    h1, h2, h3 { font-family: Georgia, serif; font-weight: normal; line-height: 1.1; margin: 0; }
+    h1 { max-width: 15ch; font-size: clamp(3.1rem, 9vw, 7rem); letter-spacing: -.055em; }
+    h2 { font-size: clamp(2.1rem, 4vw, 3.25rem); letter-spacing: -.04em; }
+    h3 { font-size: clamp(1.7rem, 3.5vw, 2.5rem); letter-spacing: -.035em; }
+    p { margin: .65rem 0 0; }
+    .eyebrow, .rank, dt, time {
+      font: 700 .76rem/1.4 system-ui, sans-serif;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    .eyebrow, .rank { color: var(--accent); }
+    header { padding: 0 0 2.5rem; border-bottom: 2px solid var(--ink); }
+    header h1 { margin-top: 1.2rem; }
+    header .intro { max-width: 62ch; margin-top: 1.2rem; font-size: 1.15rem; }
+    time { color: var(--muted); display: block; margin-top: 1rem; }
+    section { margin-top: 2.8rem; }
+    .section-note { max-width: 75ch; margin: .8rem 0 1.5rem; color: var(--muted); }
+    .candidate {
+      display: grid;
+      grid-template-columns: minmax(11rem, 1fr) minmax(0, 2.35fr);
+      gap: 1rem 2rem;
+      padding: 1.65rem 1.5rem;
+      border-top: 1px solid var(--rule);
+    }
+    .candidate:last-child { border-bottom: 1px solid var(--rule); }
+    .recommended { background: var(--green); border-top: 3px solid var(--ink); }
+    .rank { display: block; margin-bottom: .55rem; }
+    dl { margin: 0; }
+    .candidate dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.4rem; }
+    dt { margin: 0; color: var(--muted); }
+    dd { margin: .3rem 0 0; }
+    .wide { grid-column: 1 / -1; }
+    .techniques { margin-top: 1.25rem; }
+    .techniques div {
+      display: grid;
+      grid-template-columns: minmax(10rem, 1fr) minmax(0, 2.75fr);
+      gap: .35rem 1.5rem;
+      padding: .8rem 0;
+      border-top: 1px solid var(--rule);
+    }
+    .techniques dt, .techniques dd { margin: 0; }
+    .techniques dt { padding-top: .2rem; }
+    .flags { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; margin-top: 1.25rem; }
+    .flag { border-top: 2px solid var(--ink); padding: 1rem 0; }
+    .flag h3 { font-size: 1.55rem; }
+    footer { border-top: 1px solid var(--rule); margin-top: 2.5rem; padding-top: 1rem; font-size: .92rem; }
+    footer p { max-width: 82ch; }
+    @media (max-width: 43rem) {
+      main { width: min(100% - 2rem, 69rem); padding-top: 2rem; }
+      .candidate, .candidate dl, .techniques div, .flags { grid-template-columns: 1fr; }
+      .candidate { padding: 1.25rem .85rem; }
+    }
+    @media print {
+      main { width: 100%; padding: 0; }
+      h1 { font-size: 4rem; }
+      .candidate, .flag, .techniques div { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">SaaS Monorepo · Feature brainstorm</p>
+      <h1>Three candidates for Epic 9</h1>
+      <p class="intro">Start with <strong>Effective Access for Admins</strong>. Give an admin one place to explain which modules a user sees and which assignments grant them.</p>
+      <time datetime="2026-12-10">10 December 2026</time>
+    </header>
+
+    <section aria-labelledby="shortlist">
+      <h2 id="shortlist">Ranked first releases</h2>
+      <p class="section-note">The ranking weighs fit with PRD workflows and the starter-kit audience, friction removed, first-release size, and independence from the deferred epics.</p>
+
+      <article class="candidate recommended">
+        <div>
+          <span class="rank">1 · Recommended</span>
+          <h3>Effective Access for Admins</h3>
+        </div>
+        <dl>
+          <div><dt>Problem</dt><dd>Pat must cross-check memberships, group roles, and role-to-module mappings to explain Jordan’s menu.</dd></div>
+          <div><dt>Why it matters</dt><dd>Admins can trace a missing menu item and identify which assignment to inspect from one screen.</dd></div>
+          <div><dt>First release</dt><dd>Add a read-only panel for one account in Admin Users. Show the resolved module tree, every granting group and role path, the Admin all-modules rule, and an explanation when the tree is empty. Scope the panel to resolved menu visibility.</dd></div>
+          <div><dt>Dependencies</dt><dd>Reuse Epic 3 menu resolution and Epic 4 admin authorization and membership data.</dd></div>
+          <div class="wide"><dt>Validation</dt><dd>Compare the panel with seeded users’ rendered menus and measure how long it takes to explain a missing module in each workflow.</dd></div>
+        </dl>
+      </article>
+
+      <article class="candidate">
+        <div>
+          <span class="rank">2</span>
+          <h3>Activation Recovery</h3>
+        </div>
+        <dl>
+          <div><dt>Problem</dt><dd>When an activation email goes missing or a link expires, the admin needs a way to recover the pending account.</dd></div>
+          <div><dt>Why it matters</dt><dd>An admin can restore the user’s activation path using their existing account.</dd></div>
+          <div><dt>First release</dt><dd>Add a pending-account filter and an admin-only Resend Activation action. Rotate the link through the existing activation flow and show whether the mail service accepted the send.</dd></div>
+          <div><dt>Dependencies</dt><dd>Reuse Epic 1 and 2 mail and token code, plus Epic 4 account state. Requires configured SMTP and expiry and resend controls.</dd></div>
+        </dl>
+      </article>
+
+      <article class="candidate">
+        <div>
+          <span class="rank">3</span>
+          <h3>Protected Module Starter</h3>
+        </div>
+        <dl>
+          <div><dt>Problem</dt><dd>Builders must assemble routing, authorization, AppShell, and typed data when they add their first module.</dd></div>
+          <div><dt>Why it matters</dt><dd>A working example shows builders how the starter kit’s pieces fit together and gives them a pattern to copy.</dd></div>
+          <div><dt>First release</dt><dd>Ship one copyable, read-only module with synthetic data, a group-to-role grant, server-side access checks, the themed shell, and a short add-and-remove walkthrough.</dd></div>
+          <div><dt>Dependencies</dt><dd>Reuse Epics 3–6, the existing session layer, and shared types.</dd></div>
+        </dl>
+      </article>
+    </section>
+
+    <section aria-labelledby="techniques">
+      <h2 id="techniques">Ideas that surfaced</h2>
+      <dl class="techniques">
+        <div><dt>Job to Be Done</dt><dd>Explain a missing menu item or help a new user reach their first assigned module.</dd></div>
+        <div><dt>Build on What Works</dt><dd>Resend activation for an existing account or open an account timeline from Admin Users.</dd></div>
+        <div><dt>Failure Analysis</dt><dd>Distinguish an unavailable data source from an empty result and explore what daily work needs before it can be tracked reliably.</dd></div>
+        <div><dt>Assumption Reversal</dt><dd>Give builders a protected example they can copy or let an admin preview a draft role mapping for one account.</dd></div>
+        <div><dt>Constraint Roulette</dt><dd>Build a read-only group-to-module map with current infrastructure. Flag external pilots and restore drills for their deferred dependencies.</dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="dependencies">
+      <h2 id="dependencies">Deferred epic dependencies</h2>
+      <p class="section-note">Each shortlisted release can be evaluated locally or with synthetic data. External pilots with real data depend on both deferred epics.</p>
+      <div class="flags">
+        <article class="flag">
+          <h3>Epic 7 · Production data protection</h3>
+          <p>Covers encrypted transport and storage. It is a prerequisite for external pilots with real data and for safely handling production data in deletion verification.</p>
+        </article>
+        <article class="flag">
+          <h3>Epic 8 · Deployment and recovery</h3>
+          <p>Covers deployment, backups, and post-deployment verification. Restore drills, backup history, rollback rehearsals, and live deployment checks depend on it.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer aria-label="Evidence and open questions">
+      <p>The review used the PRD, sprint status, source code, and a local walkthrough with seeded Admin and Sales users. The admin screens rendered, and Sales could open Home and Customers. Tasks showed a load error. These workflows suggest needs for validation.</p>
+      <p>My Work needs available task data, authenticated assignee identities, and completion state. Durable customer workflows need their own data model and authorization. The PRD gives conflicting signals about self-service export and deletion, so privacy tooling needs a separate scope decision.</p>
+    </footer>
+  </main>
+</body>
+</html>

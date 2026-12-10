@@ -1016,3 +1016,53 @@ This document maps all Phase 1 features from the PRD into epics (major units) an
 - [ ] Assign stories to sprints
 - [ ] Link each story to an AD (done above)
 - [ ] Start with Story 1.1 (email activation) → Story 3.1 (schema) → Story 3.2 (seed)
+
+---
+
+## Epic 9: Protected Module Starter
+
+**Status:** TODO
+
+Give developers using the Scratch starter kit in SaaS Monolith one working module they can copy, adapt, and use to verify who can access it.
+
+**First release scope:** One read-only example, synthetic data, and local validation with seeded accounts. Reuse the existing session layer, module access and menu filtering from Epic 3, access administration from Epic 4, theming from Epic 5, and AppShell from Epic 6. Epics 7 and 8 are deferred for this release.
+
+### Story 9.1: Build a protected example module
+
+**Status:** TODO
+
+As a starter kit developer, I want a working protected page I can copy so I can add my own module with the same access controls and layout.
+
+**Acceptance Criteria:**
+
+- [ ] A signed-in seeded user with module access can open the example route and see typed synthetic records on a single read-only page inside the existing themed AppShell.
+- [ ] The route uses the existing session and server-side module authorization patterns. A signed-in seeded user without module access who opens the URL directly is denied before any example records are shown.
+- [ ] A signed-out visitor who opens the same URL is handled by the existing sign-in flow and sees no example records.
+
+### Story 9.2: Wire the module into role-based navigation
+
+**Status:** TODO
+
+**Dependencies:** Story 9.1
+
+As a starter kit developer, I want a sample access grant so I can verify which users get a menu link to the module.
+
+**Acceptance Criteria:**
+
+- [ ] The local example configuration registers the module and menu destination and grants access through the existing seeded group-to-role-to-module model.
+- [ ] A seeded user who receives the grant through group membership sees the module in the AppShell menu and can follow the link to the page.
+- [ ] A seeded user without the grant sees no menu entry for the module and is denied when opening the same URL directly.
+
+### Story 9.3: Document how to copy and remove the module
+
+**Status:** TODO
+
+**Dependencies:** Stories 9.1 and 9.2
+
+As a starter kit developer, I want a short walkthrough so I can adapt the example for my own module or remove it from my starter kit.
+
+**Acceptance Criteria:**
+
+- [ ] The walkthrough identifies the route, typed synthetic data, group-to-role-to-module grant, and menu entry. It explains what to change when copying the module and what to remove when cleaning it up.
+- [ ] Following the walkthrough locally creates a copy with its own route and adapted sample data. With seeded accounts, verify that the granted account can open it from the menu and the ungranted account sees no menu entry and is denied by direct URL.
+- [ ] Following the removal steps locally removes the copied route, its module-specific grant, and its menu entry. The original example continues to work for the granted account.
