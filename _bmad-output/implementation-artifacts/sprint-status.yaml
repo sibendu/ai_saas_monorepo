@@ -1,5 +1,5 @@
 # generated: 2026-07-17T20:39:12.1567933+05:30
-# last_updated: 2026-08-08
+# last_updated: 2026-12-11
 # project: saas_monorepo
 # project_key: NOKEY
 # tracking_system: file-system
@@ -41,7 +41,7 @@
 # - Retrospective appends its action items to action_items; sprint-status surfaces open ones
 
 generated: 2026-07-17T20:39:12.1567933+05:30
-last_updated: 2026-08-08
+last_updated: 2026-12-11
 project: saas_monorepo
 project_key: NOKEY
 tracking_system: file-system
@@ -111,7 +111,7 @@ development_status:
   8-7-deployment-documentation: ready-for-dev
   epic-8-retrospective: optional
 
-  epic-9: backlog
-  9-1-build-a-protected-example-module: backlog
+  epic-9: in-progress
+  9-1-build-a-protected-example-module: in-progress
   9-2-wire-the-module-into-role-based-navigation: backlog
   9-3-document-how-to-copy-and-remove-the-module: backlog
